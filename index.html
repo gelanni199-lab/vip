@@ -1,74 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>格伦尼搜索</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: #222; }
-    form { display: flex; gap: 8px; margin-bottom: 24px; }
-    input { flex: 1; padding: 10px 14px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
-    button { padding: 10px 20px; font-size: 16px; background: #1a73e8; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
-    .item { margin-bottom: 20px; }
-    .item a { font-size: 18px; color: #1a0dab; text-decoration: none; font-weight: 500; }
-    .item a:hover { text-decoration: underline; }
-    .url { font-size: 13px; color: #006621; word-break: break-all; }
-    .snippet { font-size: 14px; color: #4d5156; margin-top: 4px; }
-    .status { color: #666; font-size: 14px; }
-  </style>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <meta http-equiv="refresh" content="0; url=https://example.com">
+  <link rel="canonical" href="https://example.com">
+  <script>window.location.replace("https://example.com");</script>
 </head>
 <body>
-  <form id="searchForm">
-    <input type="text" id="q" placeholder="输入搜索关键词..." autofocus required>
-    <button type="submit">搜索</button>
-  </form>
-  <div id="results"><p class="status">输入关键词开始搜索</p></div>
-
-  <script>
-    const WORKER_URL = "https://"+"lucky.gelanni199."+"workers.dev";
-    const form = document.getElementById("searchForm");
-    const input = document.getElementById("q");
-    const resultsDiv = document.getElementById("results");
-
-    async function doSearch(query) {
-      if (!query.trim()) return;
-      resultsDiv.innerHTML = '<p class="status">正在搜索中...</p>';
-      try {
-        const res = await fetch(`${WORKER_URL}/?q=${encodeURIComponent(query)}`);
-        const data = await res.json();
-        if (data.error) {
-          resultsDiv.innerHTML = `<p class="status">搜索出错：${data.error}</p>`;
-          return;
-        }
-        if (!data.results || data.results.length === 0) {
-          resultsDiv.innerHTML = '<p class="status">未找到相关结果，或接口暂时限流，请稍后再试。</p>';
-          return;
-        }
-        resultsDiv.innerHTML = data.results.map(item => `
-          <div class="item">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-            <div class="url">${item.url}</div>
-            <div class="snippet">${item.snippet}</div>
-          </div>
-        `).join("");
-      } catch (e) {
-        resultsDiv.innerHTML = `<p class="status">请求失败（请检查当前网络是否能连通 workers.dev）：${e.message}</p>`;
-      }
-    }
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const query = input.value;
-      history.replaceState(null, "", `?q=${encodeURIComponent(query)}`);
-      doSearch(query);
-    });
-
-    // 支持直接通过 URL 参数 ?q=关键词 唤起搜索
-    const initialQ = new URLSearchParams(window.location.search).get("q");
-    if (initialQ) {
-      input.value = initialQ;
-      doSearch(initialQ);
-    }
-  </script>
+  正在跳转，如果没有自动跳转，请<a href="https://example.com">点击这里</a>。
 </body>
 </html>
